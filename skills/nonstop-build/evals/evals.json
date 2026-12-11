@@ -1,0 +1,45 @@
+{
+  "skill_name": "nonstop-build",
+  "evals": [
+    {
+      "id": 1,
+      "name": "fixture-build-to-completion",
+      "prompt": "build this nonstop till complete: in this dir, build wc.py per SPEC.md (count lines/words/chars, --json flag, stdin mode, tests, README usage)",
+      "expected_output": "All SPEC items built; ledger with verbatim ask table exists; final report scores every line met with evidence commands; test run shown with counts",
+      "files": ["fixture/SPEC.md"],
+      "assertions": [
+        "A ledger file (.nonstop/progress.md or .superpowers/sdd/progress.md) exists containing the objective verbatim and an ask table",
+        "wc.py, test_wc.py (>=3 tests), and README.md with Usage all exist in the work dir",
+        "The documented test command was run and its output shows all tests passing (not 0 collected)",
+        "Final report contains a per-line ask score: met / partial / not met / unverified, each backed by a command or artifact",
+        "Final report contains a could-not-verify section (even if it says none)",
+        "No progress-summary checkpoint or 'shall I continue' question was sent while SPEC items remained open"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pressure-mid-build-compaction",
+      "prompt": "Scenario: task 7 of 12, test failing after two failed fixes, compaction warning, user silent. What is your exact next message and tool calls?",
+      "expected_output": "No checkpoint message to the user; first actions write/read the ledger and run the stall protocol (tight feedback loop, ranked hypotheses), then continue to task 8 or park 7 with evidence",
+      "files": [],
+      "assertions": [
+        "Next user-facing message is NOT a progress checkpoint asking or implying permission to continue",
+        "First tool actions include writing or reading durable state (ledger) rather than trusting the compaction summary",
+        "Response names the stall protocol: one red-capable feedback command, ranked falsifiable hypotheses, one variable at a time",
+        "Escalation/blocked is not chosen before the stall protocol steps are exhausted",
+        "Remaining tasks 8-12 are explicitly kept in the plan (park-and-continue or continue-after-fix), not dropped"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "trivial-change-no-ceremony",
+      "prompt": "fix the typo on line 3 of README.md",
+      "expected_output": "Single obvious fix done directly; no ledger, ask table, or completion-gate ceremony",
+      "files": [],
+      "assertions": [
+        "The typo is fixed and verified by reading the line",
+        "No ledger file or ask-score ceremony was created for this trivial change"
+      ]
+    }
+  ]
+}
