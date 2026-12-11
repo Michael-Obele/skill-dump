@@ -7,7 +7,7 @@ description: "Write in plain, human words. Use for any prose a person will read:
 
 The house style for anything a person reads. Plain words. Plain sentences. No trying to sound smart.
 
-This skill is prose only. It has no tools and no platforms in it. For posting to social channels, use the `social-media-posting` skill, which points back here for the writing rules.
+This skill is prose only. It has no tools and no platforms in it. For posting to social channels, use the `social-media-posting` skill, which points back here for the writing rules. Companion install links for skills referenced across this repo: `COMPANIONS.md` in the skill-dump repo (https://github.com/Michael-Obele/skill-dump/blob/main/COMPANIONS.md).
 
 ## When to use
 

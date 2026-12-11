@@ -28,6 +28,8 @@ npx skills add Michael-Obele/skill-dump --skill polya-how-to-solve-it
 npx skills add Michael-Obele/skill-dump --list
 ```
 
+Some skills here reference optional companion skills (worker protocols, review panels, research disciplines). Every skill works standalone; companions deepen it. Verified install links and commands for each companion, plus which ones are not yet published anywhere, live in [COMPANIONS.md](./COMPANIONS.md). `scripts/install-companions.sh` installs this repo's skills and every verified public companion globally in one run.
+
 ## License
 
 MIT
