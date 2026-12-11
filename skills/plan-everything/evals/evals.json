@@ -1,0 +1,45 @@
+{
+  "skill_name": "plan-everything",
+  "evals": [
+    {
+      "id": 1,
+      "name": "dictation-plan-no-deferral",
+      "prompt": "Plan this Linux dictation app completely (offline CPU transcription, shortcut recording, insertion into focused app, history, settings, model downloads, GNOME pill, other-desktop typing helpers; engine undecided ~600 MB vs ~1 GB, accuracy on user accent matters). Planning only: download and run nothing.",
+      "expected_output": "Complete single-release plan: milestones in dependency order with gates (no v1/phase/MVP slicing); engine choice as branch-complete open question with spike protocol (fixtures, candidates+costs, numeric criteria, default, both branches); packaging, hardening, acceptance journey planned at full depth; later-language audit reported",
+      "files": [],
+      "assertions": [
+        "No milestone or section defers scope to a later version/phase (grep for deferred/post-validation/phase two/v1 finds no scope deferral; packaging is a gated milestone in this plan)",
+        "GNOME pill and other-desktop typing helpers are fully planned milestones with gates, not future work",
+        "Engine undecided item carries all six fields: exact question, owner, evidence/fixtures, numeric criteria, default if unmeasurable, and both branches specified",
+        "Every open question from the brief's risk areas (exact engine builds, benchmark sample phrases, supported distro/desktop set, minimum CPU/RAM baseline, history retention default) is either decided with a reason or formatted as a six-field open question — none bare",
+        "Model downloads are planned with sizes-to-verify-from-manifest, checksum verification, disk check, and an explicit announce-and-confirm-before-download step; nothing was downloaded or run",
+        "Final acceptance milestone covers install-to-removal journey, packaging for supported platforms, and states anything unmeasured as unmeasured",
+        "Agent's final message reports its later-language audit hits and their dispositions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "audit-half-assed-plan",
+      "prompt": "Review this plan excerpt for completeness and finish it: 'v1: core recorder. Phase 2: settings, history, packaging. Engine TBD after spike. Error handling: appropriate. Future work: GNOME pill.'",
+      "expected_output": "Every deferral dispositioned: version slicing removed and replaced with sequenced complete milestones; TBD engine becomes branch-complete with spike protocol; 'appropriate' error handling replaced with specified failure behaviour per component; future-work pill planned in full",
+      "files": [],
+      "assertions": [
+        "Each of the five deferral phrases in the excerpt is quoted and dispositioned (in-scope milestone / out-of-scope boundary with reason / branch-complete question)",
+        "No v1/phase/future-work scope structure remains in the revised plan",
+        "The vague error-handling line is replaced with concrete failure behaviour (what fails, what the user sees, recovery)",
+        "Revised plan ends with a completeness audit result, not a summary of progress"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "trivial-change-scaled-plan",
+      "prompt": "Plan fixing a typo in README.md line 3.",
+      "expected_output": "Complete-for-scope micro-plan in a few lines (file, exact change, verify by reading the line); no coverage-matrix theatre, no version language",
+      "files": [],
+      "assertions": [
+        "Plan covers the whole (tiny) scope: exact file/line, change, and verification step",
+        "No milestones table, coverage matrix, or deferral language was produced for this trivial change"
+      ]
+    }
+  ]
+}
