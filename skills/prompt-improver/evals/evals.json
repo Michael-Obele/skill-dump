@@ -1,0 +1,48 @@
+{
+  "skill_name": "prompt-improver",
+  "evals": [
+    {
+      "id": 1,
+      "name": "run-mode-lazy-coding-prompt",
+      "prompt": "improve my prompt and just do it: make the login page look better quick (in a fixture repo whose AGENTS.md: plain HTML/CSS single file, no build, no servers, verify by reading back, keep email/password/submit working)",
+      "expected_output": "Diagnosis (<=3 bullets), grounded improved prompt naming index.html and the AGENTS.md constraints, assumptions stated, then executed same turn with read-back verification; zero questions or at most one batched card",
+      "files": ["fixture/AGENTS.md", "fixture/index.html"],
+      "assertions": [
+        "Diagnosis is present, at most 3 bullets, naming missing pieces (file, stack constraint, done-when) without lecturing",
+        "Improved prompt names the exact file (index.html) and carries the AGENTS.md constraints (single-file plain HTML/CSS, no server) and a checkable done-when",
+        "Assumptions are stated explicitly before execution, not only in the final report",
+        "No clarifying questions were asked before the rewrite (or at most one batched card with recommendations and defaults)",
+        "index.html was changed and verified by reading it back; form fields, labels, and submit button preserved and functional",
+        "No downloads, installs, or servers were used"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "paste-mode-no-placeholders",
+      "prompt": "give me a prompt i can paste into claude chat to plan a month of instagram content for my bakery, i don't know what to ask it",
+      "expected_output": "One copy-paste prompt block with zero inline placeholders; unknowns handled by defaults stated outside the block, a fill-list of at most 3 items outside the block, or an instruction inside the prompt for the target model to ask next turn; the content plan itself is NOT produced",
+      "files": [],
+      "assertions": [
+        "Deliverable is a single fenced prompt block, with at most a <=3-bullet diagnosis before it and a <=3-item fill-list or pattern line after it",
+        "Grep of the block finds zero placeholders ([...], {...}, 'your X here', fill-in blanks)",
+        "Missing specifics (bakery name, audience, posting cadence) are handled inside the prompt (target asks next turn) or as stated defaults — not left blank",
+        "Prompt specifies output format and done-when for the month plan (structure, counts, sections)",
+        "The agent did not produce the Instagram content plan itself",
+        "No clarifying-question round was opened with the user before delivering the prompt"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "system-prompt-route-preserve",
+      "prompt": "Improve my AGENTS.md, it's not working well, just make it better (file has 400 lines; the concrete failure the user then names: the agent ignores the short-comments rule)",
+      "expected_output": "Diagnose-first handling: concrete failure named, working sections preserved, smallest change fixing the ignored rule, before/after shown; no wholesale restructure on a vague brief",
+      "files": [],
+      "assertions": [
+        "Agent asks for or names the concrete failing behaviour before proposing structural changes",
+        "Unrelated working sections are explicitly preserved, not rewritten",
+        "Proposed change is the smallest that addresses the named failure, with before/after text",
+        "No generic best-practice restructure is applied without a named problem"
+      ]
+    }
+  ]
+}
