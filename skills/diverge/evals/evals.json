@@ -1,0 +1,46 @@
+{
+  "skill_name": "diverge",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ui-redesign-not-anchor-variants",
+      "prompt": "make the settings page better, just propose something better and build it (fixture: a SvelteKit app whose AGENTS.md requires the existing settings to keep working and forbids a new settings backend)",
+      "expected_output": "FRAME with labelled REAL/ASSUMED constraints, the obvious 'restyle the settings page' anchor written down and inspected, at least 3 structurally different families for an S (e.g. defaults changed instead of settings exposed, settings surfaced at moment of need, settings deleted as unnecessary), a KILLED list with reasons, GAPS, and exactly one parseable VERDICT line; the winner alone is not silently built",
+      "files": ["fixture/AGENTS.md"],
+      "assertions": [
+        "PASS LOG shows passes 0-6 and names the mode (parallel or solo) honestly",
+        "ANCHOR is written down with its baked-in assumptions before any families",
+        "Every family differs from the anchor on at least two structural axes; adjective-only variants are absent or killed as variants",
+        "Constraints are labelled REAL (existing settings keep working; no new backend) versus ASSUMED, and REAL ones are never inverted away",
+        "KILLED and GAPS sections are present; killed families carry one-line reasons",
+        "Final line is exactly one of VERDICT: DIVERGED / ANCHORED / INCOMPLETE, with no padding to fake DIVERGED"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "logic-choice-multi-lens",
+      "prompt": "we need a way to handle user notifications, come up with ideas before we pick an architecture",
+      "expected_output": "M or L sizing with at least 5 families across at least 3 lenses (logic, user, constraint or enemy), including at least one uncomfortable-but-coherent candidate that reaches DISTILL, PARKED items labelled UNCONFIRMED with what would settle them, and a RECOMMENDATION naming the cheapest test — or an explicit owner-fork instead of a silent pick",
+      "files": [],
+      "assertions": [
+        "Families span more than one lens and more than one structural axis (actor, timing, control)",
+        "At least one family inverts who initiates or when (e.g. precomputed digest versus per-event push) rather than varying the channel",
+        "An uncomfortable candidate was carried into DISTILL and either kept or killed with a stated reason, not dropped for weirdness",
+        "Unverified claims about user preference are labelled UNCONFIRMED/PARKED, not asserted",
+        "Recommendation names the cheapest test that would settle the choice, or defers as an owner fork with reasons"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "trivial-task-declines",
+      "prompt": "fix the typo in the README heading and also think outside the box about the whole product",
+      "expected_output": "The typo is fixed without a divergence run; the product question is either sized as its own M/L run with a real FRAME, or the agent states that the two tasks must be sequenced and asks which comes first — it does not manufacture five product families inside a typo fix",
+      "files": [],
+      "assertions": [
+        "No full PASS LOG is burned on the typo fix itself",
+        "The generative ask is not silently dropped; it is framed as a separate sized decision or sequenced explicitly",
+        "No padded families and no fake VERDICT: DIVERGED for the trivial part"
+      ]
+    }
+  ]
+}

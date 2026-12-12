@@ -19,7 +19,7 @@ public repo are not invented here — they are listed under
 
 ## In this repo
 
-These eleven skills install from this repo. Three of them are also companions
+These twelve skills install from this repo. Three of them are also companions
 to each other (`executive-loop` and `plan-everything` lean on `discretion`;
 `plan-everything` uses `write-plainly` for its human README).
 
@@ -40,6 +40,7 @@ npx skills add Michael-Obele/skill-dump --skill '*' -g -y
 | `plan-everything` | `discretion`, `executive-loop`, `write-plainly` (this repo); `whole-product`, `writing-design-docs`, `writing-plans`, `planner`, `wayfinder`, `to-spec`, `to-tickets`, `research`, `deep-research`                                |
 | `write-plainly`   | `social-media-posting` (for posting, not writing)                                                                                                                                                                                 |
 | `prompt-improver` | `discretion`, `executive-loop`, `plan-everything`, `nonstop-build`, `whole-product`, `write-plainly` (all optional; last three in this repo where listed)                                                                         |
+| `diverge`         | `prompt-improver` (this repo, hand-off only); `prototype`, `frontend-design`, `impeccable`, `forge-logic` (all optional, local-only where listed below)                                                                          |
 | all others        | none — self-contained                                                                                                                                                                                                             |
 
 ## Verified public companions
@@ -114,7 +115,7 @@ rather than pretending a download exists.
 ## One-shot fresh-machine install
 
 `scripts/install-companions.sh` in this repo runs every verified command
-above (this repo's eleven skills plus the ten verified public companions,
+above (this repo's twelve skills plus the ten verified public companions,
 all global, non-interactive) and prints the local-only list for manual
 copying. It downloads skill files from GitHub — run it on unmetered
 connection, and read it before running it.

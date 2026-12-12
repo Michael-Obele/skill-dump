@@ -12,6 +12,7 @@ echo "== This repo (Michael-Obele/skill-dump) =="
 for skill in \
   conversion-psychology \
   discretion \
+  diverge \
   executive-loop \
   mobile-product-page-ui \
   naming-psychology \
