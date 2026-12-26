@@ -1,8 +1,8 @@
 ---
 name: ultrathink
-description: Deep thinking mode - approach problems like a craftsman, obsess over details, and create elegant solutions
-disable-model-invocation: true
-allow_implicit_invocation: false
+description: Use when a problem needs careful, sustained reasoning rather than a quick answer: complex debugging, architecture or design trade-offs, algorithms, or decisions with important edge cases. Work through the problem methodically, test assumptions, consider alternatives, and check the result before responding. Do not use for routine, well-specified tasks where a direct answer is enough.
+disable-model-invocation: false
+allow_implicit_invocation: true
 ---
 
 # Ultrathink
