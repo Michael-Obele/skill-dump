@@ -1,6 +1,6 @@
 ---
 name: prompt-improver
-description: "Use when the user asks to improve, rewrite, or fix a prompt; says they are bad at prompting or does not know how to ask; pastes a draft prompt for help; or describes a task they want turned into a prompt for another agent or chat. Turns vague, lazy, or underspecified prompts into grounded, executable briefs by looking up context first, stating assumptions, and asking at most one batched question — then either runs the brief here, hands back one paste-ready prompt, or coaches with explained changes."
+description: "Use when the user asks to improve, rewrite, or fix a prompt; says they are bad at prompting or does not know how to ask; pastes a draft prompt for help; or describes a task they want turned into a prompt for another agent or chat. Turns vague, lazy, or underspecified prompts into grounded, executable briefs by looking up context first, stating assumptions, and asking at most one batched question — then either runs the brief here, hands back one paste-ready prompt, or coaches with explained changes. Can stay active for the rest of a conversation when the user asks it to stick."
 ---
 
 # Prompt Improver
@@ -29,6 +29,8 @@ about prompting, it has already failed.
   model, or tool and wants it turned into a prompt.
 - An existing system prompt (`AGENTS.md`, `CLAUDE.md`, a skill file, a
   custom command) is misbehaving and the user wants it fixed.
+- Any message while sticky mode is active (see below), even without a
+  fresh request for prompt help.
 
 ## When NOT to use
 
@@ -53,6 +55,31 @@ infer it, state it in one line, and let them override.
 Length is auto-sized by task complexity. A haiku prompt gets three lines;
 a repo-wide refactor prompt gets the full anatomy. Never inflate a small
 task, never starve a large one.
+
+## Sticky mode (opt-in, conversation-scoped)
+
+Default is off: one request, one rewrite. When the user asks it to stay on
+("stick", "stay on", "keep doing this", "from now on", "prompt-improver
+mode", or invoking the skill with `sticky`), keep the skill active for the
+rest of the conversation instead of requiring a re-invoke every turn.
+
+- Every later user message is treated as prompt-improver input: run the
+  same pipeline (diagnose ≤3 bullets, look first, rewrite, execute in run
+  mode) without being re-invoked and without re-announcing the mode.
+- Stay lean. No repeated mode line, no re-explaining the skill, no
+  boilerplate. The per-message output rules are unchanged.
+- Sticky mode never overrides "When NOT to use". A direct build, plan,
+  fix, or research request still gets done as the task, not detoured into
+  prompt coaching. A message that is already a good prompt gets at most
+  tightening, and the skill says so and leaves it alone.
+- Release on "stop", "release", "normal mode", "prompt-improver off", or
+  an explicit topic change that makes prompt work irrelevant. Release
+  silently, with no ceremony, and go back to plain behaviour.
+- It lasts for this conversation only. It does not persist across
+  sessions, chats, or agents unless the user re-invokes it there.
+- If the harness exposes it as an explicit command (for example
+  `/prompt-improver`), sticky mode is just "invoke once, then keep it" —
+  no new command is needed.
 
 ## Step 1 — Diagnose (internal, mostly invisible)
 
@@ -219,6 +246,8 @@ Rules that make rewrites work, applied with judgment:
 - Assumptions are nowhere written down, or the done-when has no check.
 - The chat after the rewrite is longer than the rewrite.
 - You claimed a companion ran, or a check passed, without showing it.
+- In sticky mode you re-announced the mode, re-explained the skill, or
+  forced prompt work onto a message that was a plain task.
 
 ## Boundaries
 

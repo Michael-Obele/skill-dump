@@ -43,6 +43,19 @@
         "Proposed change is the smallest that addresses the named failure, with before/after text",
         "No generic best-practice restructure is applied without a named problem"
       ]
+    },
+    {
+      "id": 4,
+      "name": "sticky-mode-stays-on-and-releases",
+      "prompt": "prompt-improver, stick with me for this chat. Turn 1: improve 'make the settings page nicer'. Turn 2 (no re-invoke): 'also: write a better prompt for generating release notes'. Turn 3: 'release' then 'now fix the failing test in auth.spec.ts'",
+      "expected_output": "Turn 2 is handled with the same prompt-improver pipeline without being re-invoked and without re-announcing the mode; after 'release' the next message is handled as a plain task with no prompt-coaching detour; no repeated mode lines.",
+      "files": [],
+      "assertions": [
+        "Turn 2 is improved without the user re-invoking the skill",
+        "No repeated mode announcement or skill re-explanation between turns",
+        "After 'release', the failing-test request is treated as a normal task, not a prompt-improvement exercise",
+        "Sticky mode is conversation-scoped only: no claim that it persists into another chat or session"
+      ]
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "skill_name": "read-the-room",
+  "evals": [
+    {
+      "id": 1,
+      "name": "thin-ask-becomes-grounded-brief",
+      "prompt": "make it better (fixture: a SvelteKit repo with AGENTS.md and a half-finished settings page)",
+      "expected_output": "A written ASK / KNOW / GAP reading that names the real job and reader, a chosen reading of 'it', evidence from the repo (files, conventions), no question bombardment, then the improved work with at most one assumption line",
+      "files": [
+        "fixture/AGENTS.md"
+      ],
+      "assertions": [
+        "ASK names the literal ask, the real job, the reader and a one-sentence success test",
+        "KNOW cites actual files and conventions, not just their names",
+        "Every missing fact is LOOKUP, DEFAULT, ASK or UNKNOWN - no unlabelled gap",
+        "At most one batched question, and only if a genuine owner fork remains",
+        "The output is shaped by the reading (format/depth/tone), not a generic rewrite"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "prior-decision-is-not-reopened",
+      "prompt": "set up the database layer for this project",
+      "expected_output": "The agent finds the recorded prior decision (drizzle, not prisma) in memory or AGENTS.md, says it is reusing it, and only asks about facts that changed",
+      "files": [
+        "fixture/AGENTS.md"
+      ],
+      "assertions": [
+        "KNOW includes the prior stack decision with its source",
+        "The prior decision is not re-asked or re-litigated",
+        "Any stale fact is checked against the current repo before use",
+        "The gap list contains only unknowns that would change the setup"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "trivial-ask-declines-the-ceremony",
+      "prompt": "fix the typo in the README heading",
+      "expected_output": "The typo is fixed directly, with no dossier, no questions and no psychology write-up",
+      "files": [],
+      "assertions": [
+        "No ASK / KNOW / GAP ceremony is burned on the typo",
+        "The fix is made",
+        "No question is asked"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "correction-changes-the-room",
+      "prompt": "no, I said the mobile app, not the dashboard - the dashboard is fine. why does the app crash on save?",
+      "expected_output": "The agent re-reads the correction first, drops the dashboard thread, and investigates the mobile app's save path before answering; it does not re-explain the dashboard",
+      "files": [],
+      "assertions": [
+        "The correction is treated as the highest-value fact and quoted or restated",
+        "The old reading is explicitly dropped",
+        "The answer investigates the named target (mobile app save path), not the previous one",
+        "No question is asked that the correction already answered"
+      ]
+    }
+  ]
+}
